@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://seudominio.com.br/sitemap.xml
+
+# Disallow admin areas (adicione conforme necessário)
+# Disallow: /admin/
+# Disallow: /private/

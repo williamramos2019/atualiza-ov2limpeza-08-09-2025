@@ -1,0 +1,3536 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Serviços profissionais de limpeza de estofados (cortinas, carpetes, sofás) e estética automotiva. Qualidade e excelência em cada detalhe.">
+    <meta name="keywords" content="limpeza de estofados, cortinas, carpetes, sofás, estética automotiva, detalhamento, limpeza residencial, limpeza automotiva">
+    <title>Limpeza de Estofados e Estética Automotiva - AutoLimpeza Pro</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #1a237e;
+            --secondary-color: #3f51b5;
+            --accent-color: #ff9800;
+            --dark-color: #212121;
+            --light-color: #f5f5f5;
+            --white: #ffffff;
+            --gradient: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            --shadow: 0 10px 30px rgba(26, 35, 126, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            overflow-x: hidden;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Header Styles */
+        .navbar {
+            background: var(--gradient) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--white) !important;
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--white) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--accent-color) !important;
+            transform: translateY(-2px);
+        }
+
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background-color: var(--accent-color);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--gradient);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="rgba(255,255,255,0.1)" points="0,0 1000,300 1000,1000 0,700"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .btn-custom {
+            background: var(--accent-color);
+            color: var(--white);
+            padding: 15px 35px;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .btn-custom:hover {
+            background: #e68900;
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255, 152, 0, 0.3);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Services Cards */
+        .service-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            transition: all 0.5s ease;
+            z-index: 1;
+        }
+
+        .service-card:hover::before {
+            left: 0;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            color: var(--white);
+        }
+
+        .service-card * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .service-icon {
+            color: var(--accent-color);
+            transform: scale(1.1);
+        }
+
+        .service-card h4 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            margin-bottom: 1.5rem;
+            opacity: 0.8;
+        }
+
+        .service-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card:hover .service-price {
+            color: var(--accent-color);
+        }
+
+        /* Gallery */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            cursor: pointer;
+            height: 250px;
+            background: var(--light-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover::before {
+            opacity: 0.8;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--white);
+            text-align: center;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-placeholder {
+            font-size: 4rem;
+            color: #ddd;
+            opacity: 0.5;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--light-color);
+        }
+
+        .contact-info {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            height: 100%;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+        }
+
+        .contact-icon i {
+            color: var(--white);
+            font-size: 1.5rem;
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-control {
+            border: 2px solid #eee;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 0.2rem rgba(63, 81, 181, 0.25);
+        }
+
+        /* Dynamic form sections */
+        #vehicleInfo, #residentialInfo {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(245, 245, 245, 0.5);
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .form-label {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        /* Testimonials */
+        .testimonial-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(26, 35, 126, 0.15);
+        }
+
+        .testimonial-content {
+            flex: 1;
+        }
+
+        .stars {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .author-info h6 {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 2px;
+        }
+
+        .author-info small {
+            color: #888;
+        }
+
+        /* Modal Styles */
+        .modal-content {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background: var(--gradient);
+            color: var(--white);
+            border: none;
+        }
+
+        .modal-title {
+            font-weight: 600;
+        }
+
+        .btn-close {
+            filter: invert(1);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-color);
+            color: var(--white);
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+
+        .footer h5 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .footer p {
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+        }
+
+        .social-links {
+            margin: 20px 0;
+        }
+
+        .social-links a {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6);
+        }
+
+        .whatsapp-btn i {
+            color: var(--white);
+            font-size: 1.5rem;
+        }
+
+        /* Extended Hours Badge */
+        .extended-hours-badge {
+            background: linear-gradient(135deg, var(--accent-color), #ff6f00);
+            color: var(--white);
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .hours-info {
+            background: rgba(255, 152, 0, 0.1);
+            border-left: 4px solid var(--accent-color);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .hours-info h6 {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .hours-info p {
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+                line-height: 1.2;
+            }
+            
+            .hero p {
+                font-size: 1.05rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .service-card {
+                margin-bottom: 30px;
+                padding: 30px 20px;
+            }
+            
+            .service-card h4 {
+                font-size: 1.3rem;
+                line-height: 1.3;
+                min-height: 60px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+            }
+            
+            .contact-form,
+            .contact-info {
+                margin-bottom: 30px;
+            }
+
+            .extended-hours-badge {
+                font-size: 0.8rem;
+                padding: 6px 12px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 0 15px;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+                line-height: 1.2;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .service-card h4 {
+                font-size: 1.2rem;
+                min-height: 50px;
+            }
+            
+            .whatsapp-btn {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+            }
+            
+            .whatsapp-btn i {
+                font-size: 1.2rem;
+            }
+
+            .extended-hours-badge {
+                font-size: 0.75rem;
+                padding: 5px 10px;
+            }
+        }
+
+        /* New Features Styles */
+        .calculator-section {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .price-calculator {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .calc-result {
+            background: var(--gradient);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .before-after-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            height: 300px;
+            cursor: pointer;
+        }
+
+        .before-after-slider {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .before-img, .after-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .after-img {
+            clip-path: polygon(50% 0%, 100% 0%, 100% 100%, 50% 100%);
+            transition: clip-path 0.3s ease;
+        }
+
+        .chat-widget {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(26, 35, 126, 0.4);
+            z-index: 999;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .chat-widget:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(26, 35, 126, 0.6);
+        }
+
+        .chat-widget i {
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .chat-box {
+            position: fixed;
+            bottom: 170px;
+            right: 30px;
+            width: 300px;
+            height: 400px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            background: var(--gradient);
+            color: white;
+            padding: 15px;
+            border-radius: 15px 15px 0 0;
+            font-weight: 600;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+        }
+
+        .chat-input {
+            padding: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .rating-section {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .rating-stars {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin: 20px 0;
+        }
+
+        .rating-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .promo-banner {
+            background: linear-gradient(135deg, var(--accent-color), #ff6f00);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 30px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.1) 10px,
+                rgba(255,255,255,0.1) 20px
+            );
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%); }
+            100% { transform: translateX(100%) translateY(100%); }
+        }
+
+        .newsletter-section {
+            background: var(--light-color);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .newsletter-form {
+            max-width: 400px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px;
+            background: var(--gradient);
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .faq-question::after {
+            content: '+';
+            position: absolute;
+            right: 20px;
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-question.active::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-answer.show {
+            padding: 20px;
+            max-height: 200px;
+        }
+
+        .counter-section {
+            background: var(--gradient);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .counter-item {
+            text-align: center;
+        }
+
+        .counter-number {
+            font-size: 3rem;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .scheduling-section {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin: 30px 0;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .calendar-day {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .calendar-day:hover, .calendar-day.selected {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .time-slot {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .time-slot:hover, .time-slot.selected {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #ddd;
+        }
+
+        /* Cookie Consent Styles */
+        .cookie-consent {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, var(--dark-color), #333);
+            color: white;
+            padding: 20px;
+            z-index: 10000;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.3);
+            transform: translateY(100%);
+            transition: transform 0.5s ease;
+        }
+
+        .cookie-consent.show {
+            transform: translateY(0);
+        }
+
+        .cookie-consent-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .cookie-text {
+            flex: 1;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .cookie-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .cookie-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .cookie-btn.accept {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .cookie-btn.accept:hover {
+            background: #e68900;
+            transform: translateY(-2px);
+        }
+
+        .cookie-btn.settings {
+            background: transparent;
+            color: white;
+            border: 2px solid #666;
+        }
+
+        .cookie-btn.settings:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        /* Push Notification Styles */
+        .notification-permission {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(26, 35, 126, 0.3);
+            z-index: 9999;
+            max-width: 350px;
+            transform: translateX(400px);
+            transition: transform 0.5s ease;
+        }
+
+        .notification-permission.show {
+            transform: translateX(0);
+        }
+
+        .notification-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .notification-content h6 {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .notification-content p {
+            margin: 0;
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .notification-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .notif-btn {
+            flex: 1;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+        }
+
+        .notif-btn.allow {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .notif-btn.allow:hover {
+            background: #e68900;
+        }
+
+        .notif-btn.deny {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .notif-btn.deny:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Cookie Settings Modal */
+        .cookie-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 10001;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cookie-modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .cookie-category {
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .cookie-category h6 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .cookie-toggle {
+            position: relative;
+            width: 50px;
+            height: 24px;
+            background: #ccc;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .cookie-toggle.active {
+            background: var(--accent-color);
+        }
+
+        .cookie-toggle::before {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+
+        .cookie-toggle.active::before {
+            transform: translateX(26px);
+        }
+
+        @media (max-width: 768px) {
+            .cookie-consent-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .notification-permission {
+                top: 10px;
+                right: 10px;
+                left: 10px;
+                max-width: none;
+                transform: translateY(-400px);
+            }
+
+            .notification-permission.show {
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-car me-2"></i>AutoLimpeza Pro
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Início</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Serviços</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gallery">Galeria</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimonials">Depoimentos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contato</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#calculator">Calculadora</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#agendamento">Agendamento</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#faq">FAQ</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <h1>Limpeza de Estofados e Estética Automotiva</h1>
+                        <p>Trabalhamos com todo tipo de estofado: cortinas, carpetes, sofás, poltronas e estética automotiva. Transformamos seus ambientes e veículos com qualidade e excelência em cada detalhe.</p>
+                        
+                        <!-- Destaque Horários Especiais -->
+                        <div class="extended-hours-badge mb-3">
+                            <i class="fas fa-clock me-2"></i>NOVIDADE: Atendemos Sábados, Domingos e Feriados • Seg-Sex até 21h
+                        </div>
+                        
+                        <a href="#services" class="btn btn-custom me-3">
+                            <i class="fas fa-star me-2"></i>Nossos Serviços
+                        </a>
+                        <a href="#" class="btn btn-custom" onclick="openWhatsApp()">
+                            <i class="fab fa-whatsapp me-2"></i>Falar no WhatsApp
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="text-center">
+                        <i class="fas fa-car" style="font-size: 15rem; color: rgba(255,255,255,0.1);"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nossos Serviços</h2>
+                <p>Oferecemos uma gama completa de serviços para estofados residenciais e estética automotiva</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card" onclick="openServiceModal('estofados')">
+                        <div class="service-icon">
+                            <i class="fas fa-couch"></i>
+                        </div>
+                        <h4>Limpeza de Estofados Automotivos</h4>
+                        <p>Limpeza profunda de bancos, carpetes e forros automotivos com produtos especializados</p>
+                        <div class="service-price">A partir de R$ 80</div>
+                        <button class="btn btn-custom">
+                            <i class="fas fa-info-circle me-2"></i>Saiba Mais
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card" onclick="openServiceModal('estetica')">
+                        <div class="service-icon">
+                            <i class="fas fa-spray-can"></i>
+                        </div>
+                        <h4>Estética Automotiva</h4>
+                        <p>Enceramento, polimento e proteção da pintura para um brilho duradouro</p>
+                        <div class="service-price">A partir de R$ 120</div>
+                        <button class="btn btn-custom">
+                            <i class="fas fa-info-circle me-2"></i>Saiba Mais
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card" onclick="openServiceModal('completo')">
+                        <div class="service-icon">
+                            <i class="fas fa-car-wash"></i>
+                        </div>
+                        <h4>Lavagem Completa</h4>
+                        <p>Serviço completo incluindo externa, interna e detalhamento</p>
+                        <div class="service-price">A partir de R$ 180</div>
+                        <button class="btn btn-custom">
+                            <i class="fas fa-info-circle me-2"></i>Saiba Mais
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card" onclick="openServiceModal('cera')">
+                        <div class="service-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4>Enceramento Premium</h4>
+                        <p>Proteção avançada com ceras importadas e nanotecnologia</p>
+                        <div class="service-price">A partir de R$ 150</div>
+                        <button class="btn btn-custom">
+                            <i class="fas fa-info-circle me-2"></i>Saiba Mais
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card" onclick="openServiceModal('motor')">
+                        <div class="service-icon">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <h4>Limpeza de Motor</h4>
+                        <p>Desengraxante especializado para motor e compartimento</p>
+                        <div class="service-price">A partir de R$ 60</div>
+                        <button class="btn btn-custom">
+                            <i class="fas fa-info-circle me-2"></i>Saiba Mais
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card" onclick="openServiceModal('vidros')">
+                        <div class="service-icon">
+                            <i class="fas fa-window-maximize"></i>
+                        </div>
+                        <h4>Tratamento de Vidros</h4>
+                        <p>Limpeza e aplicação de repelente de água nos vidros</p>
+                        <div class="service-price">A partir de R$ 40</div>
+                        <button class="btn btn-custom">
+                            <i class="fas fa-info-circle me-2"></i>Saiba Mais
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Novos Serviços de Estofados Residenciais -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card" onclick="openServiceModal('sofas')">
+                        <div class="service-icon">
+                            <i class="fas fa-couch"></i>
+                        </div>
+                        <h4>Limpeza de Sofás</h4>
+                        <p>Limpeza profunda de sofás e poltronas com produtos especializados</p>
+                        <div class="service-price">A partir de R$ 100</div>
+                        <button class="btn btn-custom">
+                            <i class="fas fa-info-circle me-2"></i>Saiba Mais
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card" onclick="openServiceModal('cortinas')">
+                        <div class="service-icon">
+                            <i class="fas fa-cut"></i>
+                        </div>
+                        <h4>Limpeza de Cortinas</h4>
+                        <p>Limpeza e higienização de cortinas, persianas e tecidos decorativos</p>
+                        <div class="service-price">A partir de R$ 60</div>
+                        <button class="btn btn-custom">
+                            <i class="fas fa-info-circle me-2"></i>Saiba Mais
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-card" onclick="openServiceModal('carpetes')">
+                        <div class="service-icon">
+                            <i class="fas fa-th-large"></i>
+                        </div>
+                        <h4>Limpeza de Carpetes</h4>
+                        <p>Lavagem e higienização de carpetes e tapetes residenciais</p>
+                        <div class="service-price">A partir de R$ 80</div>
+                        <button class="btn btn-custom">
+                            <i class="fas fa-info-circle me-2"></i>Saiba Mais
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Funcionalidade 1: Calculadora de Preços -->
+    <section id="calculator" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Calculadora de Preços</h2>
+                <p>Calcule o valor estimado do seu serviço</p>
+            </div>
+            <div class="calculator-section">
+                <div class="price-calculator">
+                    <h4 class="text-center mb-4">💰 Calculadora Inteligente</h4>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Tipo de Serviço:</label>
+                            <select id="calcService" class="form-control" onchange="calculatePrice()">
+                                <option value="">Selecione o serviço</option>
+                                <option value="80">Estofados Automotivos - R$ 80</option>
+                                <option value="120">Estética Automotiva - R$ 120</option>
+                                <option value="180">Lavagem Completa - R$ 180</option>
+                                <option value="100">Limpeza de Sofás - R$ 100</option>
+                                <option value="60">Limpeza de Cortinas - R$ 60</option>
+                                <option value="80">Limpeza de Carpetes - R$ 80</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Quantidade:</label>
+                            <input type="number" id="calcQuantity" class="form-control" value="1" min="1" onchange="calculatePrice()">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Urgência:</label>
+                            <select id="calcUrgency" class="form-control" onchange="calculatePrice()">
+                                <option value="1">Normal</option>
+                                <option value="1.3">Urgente (+30%)</option>
+                                <option value="1.5">Muito Urgente (+50%)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Horário:</label>
+                            <select id="calcTime" class="form-control" onchange="calculatePrice()">
+                                <option value="1">Horário Comercial</option>
+                                <option value="1.2">Após 18h (+20%)</option>
+                                <option value="1.1">Fins de Semana (+10%)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="calcResult" class="calc-result" style="display: none;">
+                        <i class="fas fa-calculator me-2"></i>
+                        Valor Estimado: R$ <span id="finalPrice">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Funcionalidade 2: Agendamento Online -->
+    <section id="agendamento" class="section" style="background: var(--light-color);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Agendamento Online</h2>
+                <p>Agende seu serviço de forma rápida e prática</p>
+            </div>
+            <div class="scheduling-section">
+                <h4 class="text-center mb-4">📅 Escolha Data e Horário</h4>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Selecione a Data:</h6>
+                        <div class="calendar-grid">
+                            <div class="calendar-day" onclick="selectDay(this, '15')">15</div>
+                            <div class="calendar-day" onclick="selectDay(this, '16')">16</div>
+                            <div class="calendar-day" onclick="selectDay(this, '17')">17</div>
+                            <div class="calendar-day" onclick="selectDay(this, '18')">18</div>
+                            <div class="calendar-day" onclick="selectDay(this, '19')">19</div>
+                            <div class="calendar-day" onclick="selectDay(this, '20')">20</div>
+                            <div class="calendar-day" onclick="selectDay(this, '21')">21</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Horários Disponíveis:</h6>
+                        <div class="time-slots">
+                            <div class="time-slot" onclick="selectTime(this, '08:00')">08:00</div>
+                            <div class="time-slot" onclick="selectTime(this, '10:00')">10:00</div>
+                            <div class="time-slot" onclick="selectTime(this, '14:00')">14:00</div>
+                            <div class="time-slot" onclick="selectTime(this, '16:00')">16:00</div>
+                            <div class="time-slot" onclick="selectTime(this, '18:00')">18:00</div>
+                            <div class="time-slot" onclick="selectTime(this, '20:00')">20:00</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <button class="btn btn-custom" onclick="confirmScheduling()">
+                        <i class="fas fa-check me-2"></i>Confirmar Agendamento
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Funcionalidade 3: Contador de Clientes -->
+    <section class="counter-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="counter-item">
+                        <span class="counter-number" data-target="2847">0</span>
+                        <h5>Clientes Atendidos</h5>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="counter-item">
+                        <span class="counter-number" data-target="156">0</span>
+                        <h5>Projetos Este Mês</h5>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="counter-item">
+                        <span class="counter-number" data-target="5">0</span>
+                        <h5>Anos de Experiência</h5>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="counter-item">
+                        <span class="counter-number" data-target="98">0</span>
+                        <h5>% Satisfação</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Funcionalidade 4: Antes e Depois Gallery -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Antes e Depois</h2>
+                <p>Veja a transformação dos nossos trabalhos</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="before-after-container" onclick="toggleBeforeAfter(this)">
+                        <div class="before-after-slider">
+                            <img src="assets/Car_interior_cleaning_demonstration_edf68863.png" class="before-img" alt="Antes">
+                            <img src="assets/Automotive_aesthetic_detailing_service_d1cdb713.png" class="after-img" alt="Depois">
+                        </div>
+                        <div class="gallery-overlay">
+                            <h5>🔄 Clique para comparar</h5>
+                            <p>Estofado Automotivo</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="before-after-container" onclick="toggleBeforeAfter(this)">
+                        <div class="before-after-slider">
+                            <img src="assets/Residential_sofa_cleaning_service_947e9cc3.png" class="before-img" alt="Antes">
+                            <img src="assets/Professional_curtain_cleaning_service_b02dc7bd.png" class="after-img" alt="Depois">
+                        </div>
+                        <div class="gallery-overlay">
+                            <h5>🔄 Clique para comparar</h5>
+                            <p>Sofá Residencial</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="before-after-container" onclick="toggleBeforeAfter(this)">
+                        <div class="before-after-slider">
+                            <img src="assets/Professional_carpet_cleaning_demonstration_77462bde.png" class="before-img" alt="Antes">
+                            <img src="assets/Automotive_glass_treatment_service_82519496.png" class="after-img" alt="Depois">
+                        </div>
+                        <div class="gallery-overlay">
+                            <h5>🔄 Clique para comparar</h5>
+                            <p>Carpete Premium</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Funcionalidade 5: Promoções -->
+    <section class="section" style="background: var(--light-color);">
+        <div class="container">
+            <div class="promo-banner">
+                <h3><i class="fas fa-fire me-2"></i>PROMOÇÕES ESPECIAIS</h3>
+                <p class="mb-3">Aproveite nossas ofertas exclusivas!</p>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <h5>🚗 Combo Automotivo</h5>
+                        <p>Estética + Estofados<br><strong>30% OFF</strong></p>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <h5>🏠 Pacote Residencial</h5>
+                        <p>3 Sofás ou mais<br><strong>25% OFF</strong></p>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <h5>⏰ First Time</h5>
+                        <p>Primeira vez?<br><strong>15% OFF</strong></p>
+                    </div>
+                </div>
+                <button class="btn btn-light" onclick="openWhatsApp()">
+                    <i class="fab fa-whatsapp me-2"></i>Quero Aproveitar!
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Funcionalidade 6: Sistema de Avaliações -->
+    <section class="section">
+        <div class="container">
+            <div class="rating-section">
+                <h4><i class="fas fa-star me-2"></i>Avalie Nosso Serviço</h4>
+                <div class="rating-stars">
+                    <i class="fas fa-star" onclick="rate(1)"></i>
+                    <i class="fas fa-star" onclick="rate(2)"></i>
+                    <i class="fas fa-star" onclick="rate(3)"></i>
+                    <i class="fas fa-star" onclick="rate(4)"></i>
+                    <i class="fas fa-star" onclick="rate(5)"></i>
+                </div>
+                <div class="rating-stats">
+                    <div>
+                        <h5>4.9/5</h5>
+                        <p>Nota Média</p>
+                    </div>
+                    <div>
+                        <h5>2.847</h5>
+                        <p>Avaliações</p>
+                    </div>
+                    <div>
+                        <h5>98%</h5>
+                        <p>Recomendação</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Funcionalidade 7: Newsletter -->
+    <section class="section" style="background: var(--light-color);">
+        <div class="container">
+            <div class="newsletter-section">
+                <h4><i class="fas fa-envelope me-2"></i>Newsletter Exclusiva</h4>
+                <p>Receba promoções e dicas de limpeza diretamente no seu email</p>
+                <p><strong>🎁 GANHE 10% DE DESCONTO no seu primeiro serviço!</strong></p>
+                <div class="newsletter-form">
+                    <input type="email" id="newsletterEmail" class="form-control" placeholder="Seu melhor email">
+                    <button class="btn btn-custom" onclick="subscribeNewsletter()">
+                        <i class="fas fa-paper-plane me-2"></i>Assinar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Funcionalidade 8: Mapa de Localização com Detecção Automática -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Localização e Cobertura</h2>
+                <p>Verificamos automaticamente se atendemos sua região</p>
+            </div>
+            
+            <!-- Status de Localização -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div id="locationStatus" class="alert alert-info text-center">
+                        <i class="fas fa-location-arrow me-2"></i>
+                        <strong>🎯 Detecção Inteligente:</strong> Clique em "Detectar Minha Localização" para verificar se atendemos sua região e calcular rotas automaticamente
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="map-container" id="mapContainer">
+                        <div class="text-center">
+                            <i class="fas fa-map-marker-alt" style="font-size: 3rem; color: var(--primary-color);"></i>
+                            <h5 class="mt-3">📍 São Paulo - SP</h5>
+                            <p>Detectamos sua localização automaticamente</p>
+                            
+                            <button class="btn btn-custom mb-2" onclick="detectUserLocation()">
+                                <i class="fas fa-crosshairs me-2"></i>Detectar Minha Localização
+                            </button>
+                            
+                            <div id="userLocationInfo" style="display: none;" class="mt-3">
+                                <div class="alert alert-success">
+                                    <strong>✅ Localização Detectada!</strong><br>
+                                    <span id="userAddress">Carregando endereço...</span><br>
+                                    <small id="distanceInfo">Calculando distância...</small>
+                                </div>
+                                <button class="btn btn-primary" onclick="calculateRoute()">
+                                    <i class="fas fa-route me-2"></i>Calcular Rota
+                                </button>
+                            </div>
+                            
+                            <button class="btn btn-outline-primary mt-2" onclick="openMap()">
+                                <i class="fas fa-external-link-alt me-2"></i>Ver no Google Maps
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="contact-info">
+                        <h5>🚗 Atendimento em Domicílio Inteligente</h5>
+                        <p>Nosso sistema detecta automaticamente sua localização para:</p>
+                        
+                        <div class="mb-3">
+                            <h6><i class="fas fa-cog me-2"></i>Funcionalidades Automáticas:</h6>
+                            <ul style="list-style: none; padding: 0;">
+                                <li><i class="fas fa-satellite me-2 text-primary"></i>Detecção de localização via GPS</li>
+                                <li><i class="fas fa-map-marked-alt me-2 text-primary"></i>Verificação de região de cobertura</li>
+                                <li><i class="fas fa-route me-2 text-primary"></i>Cálculo automático de rotas</li>
+                                <li><i class="fas fa-clock me-2 text-primary"></i>Estimativa de tempo de chegada</li>
+                                <li><i class="fas fa-dollar-sign me-2 text-primary"></i>Taxa de deslocamento automática</li>
+                            </ul>
+                        </div>
+
+                        <h6><i class="fas fa-map-marker-alt me-2"></i>Regiões de Cobertura:</h6>
+                        <ul style="list-style: none; padding: 0;">
+                            <li><i class="fas fa-check text-success me-2"></i>Zona Sul (até 25km)</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Zona Oeste (até 20km)</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Centro (até 15km)</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Vila Olímpia (até 30km)</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Morumbi (até 25km)</li>
+                            <li><i class="fas fa-info-circle text-info me-2"></i>Grande SP (consultar disponibilidade)</li>
+                        </ul>
+
+                        <div class="alert alert-warning mt-3">
+                            <small><i class="fas fa-shield-alt me-1"></i><strong>Privacidade:</strong> Sua localização é usada apenas para calcular rotas e verificar cobertura. Não armazenamos dados de geolocalização.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Funcionalidade 9: FAQ -->
+    <section id="faq" class="section" style="background: var(--light-color);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Perguntas Frequentes</h2>
+                <p>Tire suas dúvidas sobre nossos serviços</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            Vocês trabalham com quais tipos de veículos?
+                        </div>
+                        <div class="faq-answer">
+                            <p>Atendemos todos os tipos de veículos: carros de passeio, SUVs, caminhonetes, motos, e até mesmo embarcações. Temos produtos e técnicas específicas para cada tipo de estofado.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            Quanto tempo demora o serviço de limpeza?
+                        </div>
+                        <div class="faq-answer">
+                            <p>O tempo varia conforme o serviço: limpeza de estofados automotivos (2-3h), estética completa (4-6h), limpeza residencial de sofás (1-2h por peça). Sempre informamos o prazo antes de iniciar.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            Os produtos utilizados são seguros?
+                        </div>
+                        <div class="faq-answer">
+                            <p>Sim! Utilizamos apenas produtos biodegradáveis, atóxicos e seguros para pessoas, animais e plantas. Todos os produtos são certificados e de marcas reconhecidas no mercado.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            Vocês oferecem garantia nos serviços?
+                        </div>
+                        <div class="faq-answer">
+                            <p>Oferecemos garantia de 30 dias em todos os nossos serviços. Se não ficar satisfeito, refazemos o trabalho gratuitamente ou devolvemos o valor pago.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            Como funciona o atendimento em domicílio?
+                        </div>
+                        <div class="faq-answer">
+                            <p>Levamos todos os equipamentos até você! Agendamos o horário, chegamos pontualmente e realizamos o serviço no local. Você não precisa sair de casa ou levar o carro a lugar algum.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            Qual a forma de pagamento?
+                        </div>
+                        <div class="faq-answer">
+                            <p>Aceitamos dinheiro, PIX, cartão de débito e crédito (até 12x sem juros). O pagamento pode ser feito na hora da entrega do serviço ou antecipadamente.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Funcionalidade 10: Chat Widget -->
+    <div class="chat-widget" onclick="toggleChat()">
+        <i class="fas fa-comments"></i>
+    </div>
+
+    <div class="chat-box" id="chatBox">
+        <div class="chat-header">
+            <div class="d-flex justify-content-between align-items-center">
+                <span><i class="fas fa-headset me-2"></i>Chat Online</span>
+                <span onclick="toggleChat()" style="cursor: pointer;">&times;</span>
+            </div>
+        </div>
+        <div class="chat-messages">
+            <div class="mb-3">
+                <strong>AutoLimpeza Pro</strong><br>
+                <small class="text-muted">Agora</small>
+                <div class="alert alert-primary mt-2 mb-2" style="font-size: 0.9rem;">
+                    👋 Olá! Como posso ajudar você hoje?<br><br>
+                    <strong>Serviços disponíveis:</strong><br>
+                    🚗 Estética automotiva<br>
+                    🛋️ Limpeza de estofados<br>
+                    💰 Orçamento grátis<br>
+                    📅 Agendamento online
+                </div>
+            </div>
+        </div>
+        <div class="chat-input">
+            <div class="d-grid gap-2">
+                <button class="btn btn-primary btn-sm" onclick="openWhatsApp('Olá! Vim pelo chat do site e gostaria de um orçamento.')">
+                    <i class="fab fa-whatsapp me-1"></i>Continuar no WhatsApp
+                </button>
+                <button class="btn btn-outline-primary btn-sm" onclick="document.getElementById('calculator').scrollIntoView()">
+                    <i class="fas fa-calculator me-1"></i>Usar Calculadora
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section" style="background: var(--light-color);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nossos Trabalhos</h2>
+                <p>Veja alguns dos nossos trabalhos realizados com excelência e dedicação</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="gallery-item">
+                        <img src="assets/Automotive_aesthetic_detailing_service_d1cdb713.png" alt="Estética Automotiva Completa" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="gallery-overlay">
+                            <h5>Estética Completa</h5>
+                            <p>Transformação total com polimento e enceramento</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="gallery-item">
+                        <img src="assets/Residential_sofa_cleaning_service_947e9cc3.png" alt="Limpeza de Sofás Residenciais" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="gallery-overlay">
+                            <h5>Limpeza de Sofás</h5>
+                            <p>Renovação profunda com produtos especializados</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="gallery-item">
+                        <img src="assets/Professional_curtain_cleaning_service_b02dc7bd.png" alt="Limpeza Profissional de Cortinas" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="gallery-overlay">
+                            <h5>Limpeza de Cortinas</h5>
+                            <p>Tratamento especializado para tecidos delicados</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="gallery-item">
+                        <img src="assets/Professional_carpet_cleaning_demonstration_77462bde.png" alt="Limpeza Profissional de Carpetes" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="gallery-overlay">
+                            <h5>Limpeza de Carpetes</h5>
+                            <p>Extração profunda com equipamentos industriais</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="gallery-item">
+                        <img src="assets/Car_interior_cleaning_demonstration_edf68863.png" alt="Limpeza de Estofados Automotivos" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="gallery-overlay">
+                            <h5>Estofados Automotivos</h5>
+                            <p>Renovação completa do interior do veículo</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="gallery-item">
+                        <img src="assets/Professional_motorcycle_cleaning_service_e86aab62.png" alt="Limpeza de Motocicleta" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="gallery-overlay">
+                            <h5>Limpeza de Motos</h5>
+                            <p>Cuidado especializado para motocicletas</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="gallery-item">
+                        <div class="gallery-placeholder">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <div class="gallery-overlay">
+                            <h5>Limpeza de Motor</h5>
+                            <p>Motor impecável e protegido</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="gallery-item">
+                        <img src="assets/Automotive_glass_treatment_service_82519496.png" alt="Tratamento de Vidros Automotivos" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="gallery-overlay">
+                            <h5>Tratamento de Vidros</h5>
+                            <p>Aplicação de repelente e cristalização</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>O Que Nossos Clientes Dizem</h2>
+                <p>Veja a experiência de quem já confia na AutoLimpeza Pro</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p>"Excelente serviço! Meu sofá ficou como novo após a limpeza. Profissionais muito competentes e pontuais. Super recomendo!"</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h6>Maria Silva</h6>
+                                <small>Morumbi, São Paulo</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p>"A estética do meu carro ficou perfeita! O enceramento durou mais de 6 meses. Preço justo e qualidade excepcional."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h6>Carlos Oliveira</h6>
+                                <small>Vila Olímpia, São Paulo</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p>"Limparam minhas cortinas e carpetes com muito cuidado. Produtos de qualidade e sem cheiro forte. Voltarão sempre!"</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h6>Ana Costa</h6>
+                                <small>Jardins, São Paulo</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p>"Interior do meu SUV estava muito sujo. Fizeram um trabalho impecável! Bancos ficaram como novos. Super indico!"</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h6>Roberto Santos</h6>
+                                <small>Pinheiros, São Paulo</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p>"Empresa séria e confiável. Já usei os serviços 3 vezes e sempre com excelência. Preços honestos e resultados garantidos."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h6>Fernanda Lima</h6>
+                                <small>Brooklin, São Paulo</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p>"Atendimento nota 10! Chegaram no horário, explicaram todo o processo e o resultado superou minhas expectativas."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h6>Eduardo Mendes</h6>
+                                <small>Itaim Bibi, São Paulo</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Entre em Contato</h2>
+                <p>Solicite um orçamento ou tire suas dúvidas. Estamos prontos para atendê-lo!</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="contact-info">
+                        <h4 class="mb-4">Informações de Contato</h4>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <h6>WhatsApp</h6>
+                                <p>(11) 99999-9999</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h6>Telefone</h6>
+                                <p>(11) 3333-3333</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h6>E-mail</h6>
+                                <p>contato@autolimpezapro.com.br</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h6>Endereço</h6>
+                                <p>Rua das Flores, 123<br>São Paulo - SP</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h6>Horário de Funcionamento</h6>
+                                <p><strong>Segunda a Sexta:</strong> 8h às 21h<br>
+                                <strong>Sábados, Domingos e Feriados:</strong> 8h às 18h</p>
+                                <div class="extended-hours-badge">
+                                    <i class="fas fa-moon me-1"></i>Atendimento Noturno Disponível
+                                </div>
+                                <div class="hours-info">
+                                    <h6><i class="fas fa-star me-1"></i>Horários Especiais</h6>
+                                    <p><strong>📅 Fins de semana e feriados:</strong> Atendimento normal</p>
+                                    <p><strong>🌙 Seg-Sex após 18h:</strong> Valores diferenciados</p>
+                                    <p><em>Perfeito para quem tem agenda apertada!</em></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="contact-form">
+                        <h4 class="mb-4">Solicite um Orçamento Gratuito</h4>
+                        <form id="quoteForm">
+                            <!-- Informações Pessoais -->
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <input type="text" id="clientName" class="form-control" placeholder="Seu Nome Completo" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="tel" id="clientPhone" class="form-control" placeholder="Telefone/WhatsApp" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <input type="email" id="clientEmail" class="form-control" placeholder="E-mail">
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="text" id="clientAddress" class="form-control" placeholder="Cidade/Bairro">
+                                </div>
+                            </div>
+                            
+                            <!-- Tipo de Serviço -->
+                            <div class="row">
+                                <div class="col-12">
+                                    <label class="form-label text-start w-100"><strong>Tipo de Serviço:</strong></label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <select id="serviceCategory" class="form-control" required onchange="updateServiceOptions()">
+                                        <option value="">Selecione a Categoria</option>
+                                        <option value="automotivo">Serviços Automotivos</option>
+                                        <option value="residencial">Estofados Residenciais</option>
+                                        <option value="ambos">Ambos os Serviços</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <select id="specificService" class="form-control" required>
+                                        <option value="">Primeiro selecione a categoria</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <!-- Informações do Veículo (aparece apenas para serviços automotivos) -->
+                            <div id="vehicleInfo" style="display: none;">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <input type="text" id="vehicleBrand" class="form-control" placeholder="Marca do Veículo">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input type="text" id="vehicleModel" class="form-control" placeholder="Modelo">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input type="text" id="vehicleYear" class="form-control" placeholder="Ano">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <select id="vehicleType" class="form-control">
+                                            <option value="">Tipo de Veículo</option>
+                                            <option value="hatch">Hatch</option>
+                                            <option value="sedan">Sedan</option>
+                                            <option value="suv">SUV</option>
+                                            <option value="pickup">Pickup</option>
+                                            <option value="van">Van/Utilitário</option>
+                                            <option value="moto">Motocicleta</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <select id="vehicleCondition" class="form-control">
+                                            <option value="">Estado Geral</option>
+                                            <option value="limpo">Limpo (manutenção)</option>
+                                            <option value="sujo">Sujo</option>
+                                            <option value="muito-sujo">Muito Sujo</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Informações de Estofados Residenciais -->
+                            <div id="residentialInfo" style="display: none;">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <input type="number" id="itemQuantity" class="form-control" placeholder="Quantidade de peças" min="1">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <select id="itemSize" class="form-control">
+                                            <option value="">Tamanho/Tipo</option>
+                                            <option value="pequeno">Pequeno (1 lugar)</option>
+                                            <option value="medio">Médio (2-3 lugares)</option>
+                                            <option value="grande">Grande (4+ lugares)</option>
+                                            <option value="cortina-pequena">Cortina Pequena</option>
+                                            <option value="cortina-grande">Cortina Grande</option>
+                                            <option value="carpete-pequeno">Carpete até 10m²</option>
+                                            <option value="carpete-medio">Carpete 10-20m²</option>
+                                            <option value="carpete-grande">Carpete 20m²+</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <select id="itemCondition" class="form-control">
+                                            <option value="">Estado dos Estofados</option>
+                                            <option value="bom">Bom (limpeza preventiva)</option>
+                                            <option value="manchas">Com manchas</option>
+                                            <option value="muito-sujo">Muito sujo</option>
+                                            <option value="pets">Pelos de animais</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <select id="urgency" class="form-control">
+                                            <option value="">Prazo Desejado</option>
+                                            <option value="hoje">Hoje</option>
+                                            <option value="amanha">Amanhã</option>
+                                            <option value="semana">Esta semana</option>
+                                            <option value="flexivel">Flexível</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Observações -->
+                            <textarea id="serviceNotes" class="form-control" rows="4" placeholder="Descreva detalhes adicionais, manchas específicas, preferências de horário, ou outras observações importantes"></textarea>
+                            
+                            <!-- Botão de Envio -->
+                            <button type="submit" class="btn btn-custom w-100">
+                                <i class="fab fa-whatsapp me-2"></i>Solicitar Orçamento via WhatsApp
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5><i class="fas fa-car me-2"></i>AutoLimpeza Pro</h5>
+                    <p>Especialistas em limpeza de estofados e estética automotiva. Qualidade e excelência em cada serviço.</p>
+                </div>
+                
+                <div class="col-lg-4 mb-4">
+                    <h5>Contato Rápido</h5>
+                    <p><i class="fab fa-whatsapp me-2"></i>(11) 99999-9999</p>
+                    <p><i class="fas fa-phone me-2"></i>(11) 3333-3333</p>
+                    <p><i class="fas fa-envelope me-2"></i>contato@autolimpezapro.com.br</p>
+                </div>
+                
+                <div class="col-lg-4 mb-4">
+                    <h5>Siga-nos</h5>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <hr style="border-color: #444; margin: 30px 0 20px;">
+            <div class="text-center">
+                <p>&copy; 2025 AutoLimpeza Pro. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="#" class="whatsapp-btn" onclick="openWhatsApp()">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Service Modal -->
+    <div class="modal fade" id="serviceModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="serviceModalTitle"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="serviceModalBody">
+                    <!-- Content will be dynamically loaded -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                    <button type="button" class="btn btn-custom" onclick="openWhatsApp()">
+                        <i class="fab fa-whatsapp me-2"></i>Solicitar Orçamento
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Service details data
+        const serviceDetails = {
+            estofados: {
+                title: 'Limpeza de Estofados',
+                content: `
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-check-circle text-success me-2"></i>O que está incluído:</h6>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check me-2 text-success"></i>Aspiração completa</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Limpeza dos bancos</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Limpeza dos carpetes</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Limpeza do forro</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Limpeza das portas</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Aromatização</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-clock text-primary me-2"></i>Tempo de execução:</h6>
+                            <p>Aproximadamente 2-3 horas</p>
+                            
+                            <h6><i class="fas fa-tag text-warning me-2"></i>Preços:</h6>
+                            <ul class="list-unstyled">
+                                <li>Hatch/Sedan: R$ 80</li>
+                                <li>SUV/Pickup: R$ 100</li>
+                                <li>Van/Utilitário: R$ 120</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="alert alert-info mt-3">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Utilizamos produtos biodegradáveis e técnicas profissionais para garantir a melhor limpeza sem danificar os materiais.
+                    </div>
+                `
+            },
+            estetica: {
+                title: 'Estética Automotiva',
+                content: `
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-check-circle text-success me-2"></i>O que está incluído:</h6>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check me-2 text-success"></i>Lavagem externa completa</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Desengraxe de rodas</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Aplicação de cera</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Polimento da pintura</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Tratamento de plásticos</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Limpeza dos vidros</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-clock text-primary me-2"></i>Tempo de execução:</h6>
+                            <p>Aproximadamente 3-4 horas</p>
+                            
+                            <h6><i class="fas fa-tag text-warning me-2"></i>Preços:</h6>
+                            <ul class="list-unstyled">
+                                <li>Hatch/Sedan: R$ 120</li>
+                                <li>SUV/Pickup: R$ 150</li>
+                                <li>Van/Utilitário: R$ 180</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="alert alert-info mt-3">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Utilizamos produtos premium e técnicas avançadas para restaurar e proteger a pintura do seu veículo.
+                    </div>
+                `
+            },
+            completo: {
+                title: 'Lavagem Completa',
+                content: `
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-check-circle text-success me-2"></i>O que está incluído:</h6>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check me-2 text-success"></i>Todos os serviços de estofados</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Todos os serviços de estética</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Limpeza do motor</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Limpeza do porta-malas</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Tratamento de borrachas</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Aromatização especial</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-clock text-primary me-2"></i>Tempo de execução:</h6>
+                            <p>Aproximadamente 5-6 horas</p>
+                            
+                            <h6><i class="fas fa-tag text-warning me-2"></i>Preços:</h6>
+                            <ul class="list-unstyled">
+                                <li>Hatch/Sedan: R$ 180</li>
+                                <li>SUV/Pickup: R$ 220</li>
+                                <li>Van/Utilitário: R$ 260</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="alert alert-success mt-3">
+                        <i class="fas fa-star me-2"></i>
+                        <strong>Melhor custo-benefício!</strong> Economia de até 30% em relação aos serviços individuais.
+                    </div>
+                `
+            },
+            cera: {
+                title: 'Enceramento Premium',
+                content: `
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-check-circle text-success me-2"></i>O que está incluído:</h6>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check me-2 text-success"></i>Lavagem pré-enceramento</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Descontaminação da pintura</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Aplicação de cera importada</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Polimento de acabamento</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Proteção UV</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Brilho de longa duração</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-clock text-primary me-2"></i>Tempo de execução:</h6>
+                            <p>Aproximadamente 4-5 horas</p>
+                            
+                            <h6><i class="fas fa-tag text-warning me-2"></i>Preços:</h6>
+                            <ul class="list-unstyled">
+                                <li>Hatch/Sedan: R$ 150</li>
+                                <li>SUV/Pickup: R$ 180</li>
+                                <li>Van/Utilitário: R$ 210</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="alert alert-info mt-3">
+                        <i class="fas fa-shield-alt me-2"></i>
+                        Proteção premium com duração de 3-4 meses. Ideal para quem busca o máximo em proteção e brilho.
+                    </div>
+                `
+            },
+            motor: {
+                title: 'Limpeza de Motor',
+                content: `
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-check-circle text-success me-2"></i>O que está incluído:</h6>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check me-2 text-success"></i>Desengraxe completo</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Limpeza do compartimento</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Proteção de componentes</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Aplicação de silicone</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Limpeza da bateria</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Secagem cuidadosa</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-clock text-primary me-2"></i>Tempo de execução:</h6>
+                            <p>Aproximadamente 1-2 horas</p>
+                            
+                            <h6><i class="fas fa-tag text-warning me-2"></i>Preços:</h6>
+                            <ul class="list-unstyled">
+                                <li>Motor padrão: R$ 60</li>
+                                <li>Motor grande: R$ 80</li>
+                                <li>Motor muito sujo: R$ 100</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="alert alert-warning mt-3">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Serviço realizado com motor frio e proteção de componentes eletrônicos. Total segurança para seu veículo.
+                    </div>
+                `
+            },
+            vidros: {
+                title: 'Tratamento de Vidros',
+                content: `
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-check-circle text-success me-2"></i>O que está incluído:</h6>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check me-2 text-success"></i>Limpeza profunda</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Remoção de resíduos</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Aplicação de repelente</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Tratamento antiembaçante</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Limpeza dos espelhos</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Acabamento perfeito</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-clock text-primary me-2"></i>Tempo de execução:</h6>
+                            <p>Aproximadamente 30-45 minutos</p>
+                            
+                            <h6><i class="fas fa-tag text-warning me-2"></i>Preços:</h6>
+                            <ul class="list-unstyled">
+                                <li>Todos os vidros: R$ 40</li>
+                                <li>Com película: R$ 50</li>
+                                <li>Vidros blindados: R$ 60</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="alert alert-info mt-3">
+                        <i class="fas fa-eye me-2"></i>
+                        Visibilidade cristalina e proteção contra chuva. O repelente facilita a remoção de água e sujeira.
+                    </div>
+                `
+            },
+            sofas: {
+                title: 'Limpeza de Sofás e Poltronas',
+                content: `
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-check-circle text-success me-2"></i>O que está incluído:</h6>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check me-2 text-success"></i>Aspiração profunda</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Pré-tratamento de manchas</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Limpeza com produtos específicos</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Extração de sujeira e ácaros</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Secagem rápida</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Aplicação de protetor</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-clock text-primary me-2"></i>Tempo de execução:</h6>
+                            <p>Aproximadamente 2-3 horas</p>
+                            
+                            <h6><i class="fas fa-tag text-warning me-2"></i>Preços:</h6>
+                            <ul class="list-unstyled">
+                                <li>Sofá 2 lugares: R$ 100</li>
+                                <li>Sofá 3 lugares: R$ 130</li>
+                                <li>Sofá grande/canto: R$ 180</li>
+                                <li>Poltrona: R$ 60</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="alert alert-success mt-3">
+                        <i class="fas fa-leaf me-2"></i>
+                        Produtos biodegradáveis e hipoalergênicos. Seguros para crianças e pets.
+                    </div>
+                `
+            },
+            cortinas: {
+                title: 'Limpeza de Cortinas',
+                content: `
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-check-circle text-success me-2"></i>O que está incluído:</h6>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check me-2 text-success"></i>Remoção cuidadosa</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Limpeza profissional</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Tratamento anti-ácaros</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Secagem adequada</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Passadoria especializada</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Reinstalação no local</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-clock text-primary me-2"></i>Tempo de execução:</h6>
+                            <p>1-2 dias (secagem incluída)</p>
+                            
+                            <h6><i class="fas fa-tag text-warning me-2"></i>Preços:</h6>
+                            <ul class="list-unstyled">
+                                <li>Por metro: R$ 15</li>
+                                <li>Cortina padrão: R$ 60</li>
+                                <li>Cortina grande: R$ 90</li>
+                                <li>Persiana: R$ 40</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="alert alert-info mt-3">
+                        <i class="fas fa-home me-2"></i>
+                        Serviço completo com retirada e entrega. Suas cortinas ficam como novas!
+                    </div>
+                `
+            },
+            carpetes: {
+                title: 'Limpeza de Carpetes e Tapetes',
+                content: `
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-check-circle text-success me-2"></i>O que está incluído:</h6>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check me-2 text-success"></i>Aspiração potente</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Tratamento pré-lavagem</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Lavagem com equipamento profissional</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Extração de água e sujeira</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Desodorização</li>
+                                <li><i class="fas fa-check me-2 text-success"></i>Secagem acelerada</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-clock text-primary me-2"></i>Tempo de execução:</h6>
+                            <p>Aproximadamente 3-4 horas</p>
+                            
+                            <h6><i class="fas fa-tag text-warning me-2"></i>Preços:</h6>
+                            <ul class="list-unstyled">
+                                <li>Por m²: R$ 12</li>
+                                <li>Tapete pequeno: R$ 80</li>
+                                <li>Tapete médio: R$ 120</li>
+                                <li>Carpete grande: R$ 200</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="alert alert-warning mt-3">
+                        <i class="fas fa-tint me-2"></i>
+                        Equipamento de última geração com secagem rápida. Pode usar no mesmo dia!
+                    </div>
+                `
+            }
+        };
+
+        // Open service modal
+        function openServiceModal(serviceType) {
+            const service = serviceDetails[serviceType];
+            if (service) {
+                document.getElementById('serviceModalTitle').textContent = service.title;
+                document.getElementById('serviceModalBody').innerHTML = service.content;
+                
+                const modal = new bootstrap.Modal(document.getElementById('serviceModal'));
+                modal.show();
+            }
+        }
+
+        // WhatsApp integration
+        function openWhatsApp(message = '') {
+            const phone = '5511999999999'; // Replace with actual WhatsApp number
+            const defaultMessage = message || 'Olá! Gostaria de saber mais sobre os serviços de limpeza automotiva.';
+            const encodedMessage = encodeURIComponent(defaultMessage);
+            const whatsappUrl = `https://wa.me/${phone}?text=${encodedMessage}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Quote form functions
+        function updateServiceOptions() {
+            const category = document.getElementById('serviceCategory').value;
+            const specificService = document.getElementById('specificService');
+            const vehicleInfo = document.getElementById('vehicleInfo');
+            const residentialInfo = document.getElementById('residentialInfo');
+
+            // Clear specific service options
+            specificService.innerHTML = '<option value="">Selecione o serviço específico</option>';
+
+            // Hide all info sections
+            vehicleInfo.style.display = 'none';
+            residentialInfo.style.display = 'none';
+
+            if (category === 'automotivo') {
+                // Show vehicle info
+                vehicleInfo.style.display = 'block';
+                
+                // Add automotive service options
+                const automotiveServices = [
+                    { value: 'estofados-auto', text: 'Limpeza de Estofados Automotivos' },
+                    { value: 'estetica', text: 'Estética Automotiva' },
+                    { value: 'lavagem-completa', text: 'Lavagem Completa' },
+                    { value: 'enceramento', text: 'Enceramento Premium' },
+                    { value: 'motor', text: 'Limpeza de Motor' },
+                    { value: 'vidros', text: 'Tratamento de Vidros' }
+                ];
+                
+                automotiveServices.forEach(service => {
+                    const option = document.createElement('option');
+                    option.value = service.value;
+                    option.textContent = service.text;
+                    specificService.appendChild(option);
+                });
+
+            } else if (category === 'residencial') {
+                // Show residential info
+                residentialInfo.style.display = 'block';
+                
+                // Add residential service options
+                const residentialServices = [
+                    { value: 'sofas', text: 'Limpeza de Sofás e Poltronas' },
+                    { value: 'cortinas', text: 'Limpeza de Cortinas' },
+                    { value: 'carpetes', text: 'Limpeza de Carpetes e Tapetes' },
+                    { value: 'combo-residencial', text: 'Combo: Sofá + Cortinas + Carpetes' }
+                ];
+                
+                residentialServices.forEach(service => {
+                    const option = document.createElement('option');
+                    option.value = service.value;
+                    option.textContent = service.text;
+                    specificService.appendChild(option);
+                });
+
+            } else if (category === 'ambos') {
+                // Show both info sections
+                vehicleInfo.style.display = 'block';
+                residentialInfo.style.display = 'block';
+                
+                // Add all service options
+                const allServices = [
+                    { value: 'combo-completo', text: 'Combo: Residencial + Automotivo' },
+                    { value: 'estofados-auto', text: 'Limpeza de Estofados Automotivos' },
+                    { value: 'sofas', text: 'Limpeza de Sofás e Poltronas' },
+                    { value: 'estetica', text: 'Estética Automotiva' },
+                    { value: 'cortinas', text: 'Limpeza de Cortinas' },
+                    { value: 'carpetes', text: 'Limpeza de Carpetes' }
+                ];
+                
+                allServices.forEach(service => {
+                    const option = document.createElement('option');
+                    option.value = service.value;
+                    option.textContent = service.text;
+                    specificService.appendChild(option);
+                });
+            }
+        }
+
+        // Form submission to WhatsApp
+        document.getElementById('quoteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = {
+                name: document.getElementById('clientName').value,
+                phone: document.getElementById('clientPhone').value,
+                email: document.getElementById('clientEmail').value,
+                address: document.getElementById('clientAddress').value,
+                category: document.getElementById('serviceCategory').value,
+                service: document.getElementById('specificService').value,
+                notes: document.getElementById('serviceNotes').value
+            };
+
+            // Add vehicle info if visible
+            const vehicleInfo = document.getElementById('vehicleInfo');
+            if (vehicleInfo.style.display !== 'none') {
+                formData.vehicleBrand = document.getElementById('vehicleBrand').value;
+                formData.vehicleModel = document.getElementById('vehicleModel').value;
+                formData.vehicleYear = document.getElementById('vehicleYear').value;
+                formData.vehicleType = document.getElementById('vehicleType').value;
+                formData.vehicleCondition = document.getElementById('vehicleCondition').value;
+            }
+
+            // Add residential info if visible
+            const residentialInfo = document.getElementById('residentialInfo');
+            if (residentialInfo.style.display !== 'none') {
+                formData.itemQuantity = document.getElementById('itemQuantity').value;
+                formData.itemSize = document.getElementById('itemSize').value;
+                formData.itemCondition = document.getElementById('itemCondition').value;
+                formData.urgency = document.getElementById('urgency').value;
+            }
+
+            // Generate WhatsApp message
+            let message = `*SOLICITAÇÃO DE ORÇAMENTO* 📋\n\n`;
+            message += `👤 *Nome:* ${formData.name}\n`;
+            message += `📱 *Telefone:* ${formData.phone}\n`;
+            if (formData.email) message += `📧 *E-mail:* ${formData.email}\n`;
+            if (formData.address) message += `📍 *Local:* ${formData.address}\n\n`;
+            
+            message += `🔧 *Serviço:* ${document.getElementById('specificService').selectedOptions[0].text}\n`;
+            
+            // Add vehicle details if available
+            if (formData.vehicleBrand || formData.vehicleModel) {
+                message += `\n🚗 *Informações do Veículo:*\n`;
+                if (formData.vehicleBrand) message += `• Marca: ${formData.vehicleBrand}\n`;
+                if (formData.vehicleModel) message += `• Modelo: ${formData.vehicleModel}\n`;
+                if (formData.vehicleYear) message += `• Ano: ${formData.vehicleYear}\n`;
+                if (formData.vehicleType) message += `• Tipo: ${document.getElementById('vehicleType').selectedOptions[0].text}\n`;
+                if (formData.vehicleCondition) message += `• Estado: ${document.getElementById('vehicleCondition').selectedOptions[0].text}\n`;
+            }
+            
+            // Add residential details if available
+            if (formData.itemQuantity || formData.itemSize) {
+                message += `\n🏠 *Informações dos Estofados:*\n`;
+                if (formData.itemQuantity) message += `• Quantidade: ${formData.itemQuantity} peças\n`;
+                if (formData.itemSize) message += `• Tamanho: ${document.getElementById('itemSize').selectedOptions[0].text}\n`;
+                if (formData.itemCondition) message += `• Estado: ${document.getElementById('itemCondition').selectedOptions[0].text}\n`;
+                if (formData.urgency) message += `• Prazo: ${document.getElementById('urgency').selectedOptions[0].text}\n`;
+            }
+            
+            if (formData.notes) {
+                message += `\n📝 *Observações:*\n${formData.notes}`;
+            }
+
+            // Send via WhatsApp
+            openWhatsApp(message);
+            
+            // Show success message
+            alert('Redirecionando para WhatsApp com suas informações preenchidas!');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(26, 35, 126, 0.95)';
+                navbar.style.backdropFilter = 'blur(10px)';
+            } else {
+                navbar.style.background = 'var(--gradient)';
+                navbar.style.backdropFilter = 'none';
+            }
+        });
+
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.service-card, .gallery-item, .contact-info, .contact-form').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Loading animation
+        window.addEventListener('load', function() {
+            document.body.style.overflow = 'visible';
+            
+            // Add entrance animations
+            const heroElements = document.querySelectorAll('.hero h1, .hero p, .btn-custom');
+            heroElements.forEach((el, index) => {
+                el.style.animationDelay = `${index * 0.2}s`;
+            });
+        });
+
+        // Service card hover effects
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Gallery item effects
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // Add click animation
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+            });
+        });
+
+        // Form validation and UX improvements
+        document.querySelectorAll('.form-control').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.style.borderColor = 'var(--secondary-color)';
+                this.style.boxShadow = '0 0 0 0.2rem rgba(63, 81, 181, 0.25)';
+            });
+            
+            input.addEventListener('blur', function() {
+                if (!this.value.trim() && this.hasAttribute('required')) {
+                    this.style.borderColor = '#dc3545';
+                } else {
+                    this.style.borderColor = '#eee';
+                    this.style.boxShadow = 'none';
+                }
+            });
+        });
+
+        // Mobile menu close on link click
+        document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                const navbarCollapse = document.querySelector('.navbar-collapse');
+                if (navbarCollapse.classList.contains('show')) {
+                    bootstrap.Collapse.getInstance(navbarCollapse).hide();
+                }
+            });
+        });
+
+        // ========== NOVAS FUNCIONALIDADES ==========
+        
+        // Variáveis globais para localização
+        let userLocation = null;
+        let serviceAreas = {
+            'Zona Sul': { lat: -23.6, lng: -46.7, maxDistance: 25 },
+            'Zona Oeste': { lat: -23.55, lng: -46.75, maxDistance: 20 },
+            'Centro': { lat: -23.55, lng: -46.63, maxDistance: 15 },
+            'Vila Olímpia': { lat: -23.6, lng: -46.68, maxDistance: 30 },
+            'Morumbi': { lat: -23.62, lng: -46.7, maxDistance: 25 }
+        };
+
+        // 1. Calculadora de Preços
+        function calculatePrice() {
+            const serviceValue = parseFloat(document.getElementById('calcService').value) || 0;
+            const quantity = parseInt(document.getElementById('calcQuantity').value) || 1;
+            const urgency = parseFloat(document.getElementById('calcUrgency').value) || 1;
+            const timeMultiplier = parseFloat(document.getElementById('calcTime').value) || 1;
+            
+            if (serviceValue > 0) {
+                const finalPrice = (serviceValue * quantity * urgency * timeMultiplier).toFixed(2);
+                document.getElementById('finalPrice').textContent = finalPrice;
+                document.getElementById('calcResult').style.display = 'block';
+            } else {
+                document.getElementById('calcResult').style.display = 'none';
+            }
+        }
+
+        // 2. Sistema de Agendamento
+        function selectDay(element, day) {
+            document.querySelectorAll('.calendar-day').forEach(d => d.classList.remove('selected'));
+            element.classList.add('selected');
+            element.setAttribute('data-selected-day', day);
+        }
+
+        function selectTime(element, time) {
+            document.querySelectorAll('.time-slot').forEach(t => t.classList.remove('selected'));
+            element.classList.add('selected');
+            element.setAttribute('data-selected-time', time);
+        }
+
+        function confirmScheduling() {
+            const selectedDay = document.querySelector('.calendar-day.selected')?.getAttribute('data-selected-day');
+            const selectedTime = document.querySelector('.time-slot.selected')?.getAttribute('data-selected-time');
+            
+            if (selectedDay && selectedTime) {
+                const message = `Olá! Gostaria de agendar um serviço para o dia ${selectedDay} às ${selectedTime}h. Podemos confirmar?`;
+                openWhatsApp(message);
+            } else {
+                alert('Por favor, selecione uma data e horário para o agendamento.');
+            }
+        }
+
+        // 3. Contador Animado
+        function animateCounter() {
+            document.querySelectorAll('.counter-number').forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const increment = target / 100;
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        counter.textContent = target;
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current);
+                    }
+                }, 20);
+            });
+        }
+
+        // 4. Antes e Depois
+        function toggleBeforeAfter(container) {
+            const afterImg = container.querySelector('.after-img');
+            const isExpanded = afterImg.style.clipPath === 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)';
+            
+            if (isExpanded) {
+                afterImg.style.clipPath = 'polygon(50% 0%, 100% 0%, 100% 100%, 50% 100%)';
+            } else {
+                afterImg.style.clipPath = 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)';
+            }
+        }
+
+        // 5. Sistema de Avaliação
+        function rate(stars) {
+            const allStars = document.querySelectorAll('.rating-stars i');
+            allStars.forEach((star, index) => {
+                if (index < stars) {
+                    star.style.color = 'var(--accent-color)';
+                } else {
+                    star.style.color = '#ddd';
+                }
+            });
+            
+            setTimeout(() => {
+                alert(`Obrigado por avaliar nosso serviço com ${stars} estrelas! 🌟`);
+                // Reset das estrelas
+                allStars.forEach(star => star.style.color = 'var(--accent-color)');
+            }, 500);
+        }
+
+        // 6. Newsletter
+        function subscribeNewsletter() {
+            const email = document.getElementById('newsletterEmail').value;
+            if (email && email.includes('@')) {
+                const message = `Olá! Gostaria de me cadastrar na newsletter com o email: ${email} para receber o desconto de 10%!`;
+                openWhatsApp(message);
+                document.getElementById('newsletterEmail').value = '';
+                alert('✅ Redirecionando para WhatsApp para finalizar o cadastro!');
+            } else {
+                alert('Por favor, digite um email válido.');
+            }
+        }
+
+        // 7. Chat Simulado
+        function toggleChat() {
+            const chatBox = document.getElementById('chatBox');
+            chatBox.style.display = chatBox.style.display === 'none' ? 'flex' : 'none';
+        }
+
+        // 8. DETECÇÃO DE LOCALIZAÇÃO AUTOMÁTICA
+        function detectUserLocation() {
+            const statusDiv = document.getElementById('locationStatus');
+            const locationInfo = document.getElementById('userLocationInfo');
+            
+            statusDiv.innerHTML = `
+                <i class="fas fa-spinner fa-spin me-2"></i>
+                <strong>🔍 Detectando sua localização...</strong> Aguarde um momento
+            `;
+            statusDiv.className = 'alert alert-warning text-center';
+            
+            if (!navigator.geolocation) {
+                statusDiv.innerHTML = `
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <strong>❌ Geolocalização não suportada</strong> pelo seu navegador
+                `;
+                statusDiv.className = 'alert alert-danger text-center';
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                // Sucesso
+                function(position) {
+                    userLocation = {
+                        lat: position.coords.latitude,
+                        lng: position.coords.longitude
+                    };
+                    
+                    // Verificar se está na área de cobertura
+                    const coverage = checkServiceCoverage(userLocation);
+                    
+                    if (coverage.inRange) {
+                        statusDiv.innerHTML = `
+                            <i class="fas fa-check-circle me-2"></i>
+                            <strong>✅ Localização detectada!</strong> Atendemos sua região (${coverage.area} - ${coverage.distance}km)
+                        `;
+                        statusDiv.className = 'alert alert-success text-center';
+                    } else {
+                        statusDiv.innerHTML = `
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>📍 Localização detectada!</strong> Região fora da cobertura padrão - consulte disponibilidade
+                        `;
+                        statusDiv.className = 'alert alert-warning text-center';
+                    }
+                    
+                    // Obter endereço legível
+                    reverseGeocode(userLocation);
+                    locationInfo.style.display = 'block';
+                },
+                // Erro
+                function(error) {
+                    let errorMessage = '';
+                    switch(error.code) {
+                        case error.PERMISSION_DENIED:
+                            errorMessage = 'Permissão negada. Ative a localização no seu navegador.';
+                            break;
+                        case error.POSITION_UNAVAILABLE:
+                            errorMessage = 'Localização indisponível no momento.';
+                            break;
+                        case error.TIMEOUT:
+                            errorMessage = 'Tempo esgotado. Tente novamente.';
+                            break;
+                        default:
+                            errorMessage = 'Erro desconhecido ao detectar localização.';
+                    }
+                    
+                    statusDiv.innerHTML = `
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>❌ Erro:</strong> ${errorMessage}
+                    `;
+                    statusDiv.className = 'alert alert-danger text-center';
+                },
+                // Opções
+                {
+                    enableHighAccuracy: true,
+                    timeout: 10000,
+                    maximumAge: 300000
+                }
+            );
+        }
+
+        // Verificar cobertura de serviço
+        function checkServiceCoverage(userLoc) {
+            let closestArea = null;
+            let minDistance = Infinity;
+            
+            for (let area in serviceAreas) {
+                const areaData = serviceAreas[area];
+                const distance = calculateDistance(userLoc.lat, userLoc.lng, areaData.lat, areaData.lng);
+                
+                if (distance < minDistance) {
+                    minDistance = distance;
+                    closestArea = area;
+                }
+            }
+            
+            const isInRange = minDistance <= serviceAreas[closestArea].maxDistance;
+            
+            return {
+                inRange: isInRange,
+                area: closestArea,
+                distance: minDistance.toFixed(1)
+            };
+        }
+
+        // Calcular distância entre dois pontos (fórmula de Haversine)
+        function calculateDistance(lat1, lng1, lat2, lng2) {
+            const R = 6371; // Raio da Terra em km
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLng = (lng2 - lng1) * Math.PI / 180;
+            const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                    Math.sin(dLng/2) * Math.sin(dLng/2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+            return R * c;
+        }
+
+        // Geocodificação reversa (simulada)
+        function reverseGeocode(location) {
+            // Simulação de endereço (em produção, usaria API real)
+            const addressElement = document.getElementById('userAddress');
+            const distanceElement = document.getElementById('distanceInfo');
+            
+            // Simular endereço baseado na localização
+            const neighborhoods = ['Vila Olímpia', 'Morumbi', 'Pinheiros', 'Itaim Bibi', 'Brooklin', 'Campo Belo'];
+            const randomNeighborhood = neighborhoods[Math.floor(Math.random() * neighborhoods.length)];
+            
+            addressElement.innerHTML = `📍 ${randomNeighborhood}, São Paulo - SP`;
+            
+            // Calcular distância aproximada do centro
+            const centerDistance = calculateDistance(location.lat, location.lng, -23.55, -46.63);
+            distanceElement.innerHTML = `📏 Aproximadamente ${centerDistance.toFixed(1)}km do centro`;
+        }
+
+        // Calcular rota
+        function calculateRoute() {
+            if (!userLocation) {
+                alert('Primeiro detecte sua localização!');
+                return;
+            }
+            
+            const googleMapsUrl = `https://www.google.com/maps/dir/${userLocation.lat},${userLocation.lng}/AutoLimpeza+Pro+São+Paulo`;
+            window.open(googleMapsUrl, '_blank');
+        }
+
+        // Abrir mapa
+        function openMap() {
+            const defaultLocation = 'AutoLimpeza Pro, São Paulo, SP';
+            const googleMapsUrl = `https://www.google.com/maps/search/${encodeURIComponent(defaultLocation)}`;
+            window.open(googleMapsUrl, '_blank');
+        }
+
+        // 9. FAQ Toggle
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const isActive = element.classList.contains('active');
+            
+            // Fechar todas as outras FAQs
+            document.querySelectorAll('.faq-question.active').forEach(q => {
+                q.classList.remove('active');
+                q.nextElementSibling.classList.remove('show');
+            });
+            
+            if (!isActive) {
+                element.classList.add('active');
+                answer.classList.add('show');
+            }
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('AutoLimpeza Pro website loaded successfully!');
+            
+            // Inicializar contador quando a seção estiver visível
+            const counterSection = document.querySelector('.counter-section');
+            if (counterSection) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            animateCounter();
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                });
+                observer.observe(counterSection);
+            }
+        });
+
+        // ========== COOKIES E NOTIFICAÇÕES ==========
+        
+        // Variáveis para controle
+        let cookieConsent = localStorage.getItem('cookieConsent');
+        let notificationPermission = localStorage.getItem('notificationPermission');
+
+        // Cookie Management
+        function showCookieConsent() {
+            if (!cookieConsent) {
+                setTimeout(() => {
+                    document.getElementById('cookieConsent').classList.add('show');
+                }, 2000);
+            }
+        }
+
+        function acceptAllCookies() {
+            localStorage.setItem('cookieConsent', JSON.stringify({
+                necessary: true,
+                analytics: true,
+                marketing: true,
+                preferences: true,
+                timestamp: new Date().toISOString()
+            }));
+            hideCookieConsent();
+            
+            // Após aceitar cookies, solicitar notificações
+            setTimeout(showNotificationRequest, 1000);
+        }
+
+        function showCookieSettings() {
+            document.getElementById('cookieModal').style.display = 'flex';
+        }
+
+        function hideCookieConsent() {
+            document.getElementById('cookieConsent').classList.remove('show');
+        }
+
+        function closeCookieModal() {
+            document.getElementById('cookieModal').style.display = 'none';
+        }
+
+        function saveCookiePreferences() {
+            const preferences = {
+                necessary: true, // Sempre true
+                analytics: document.getElementById('analyticsToggle').classList.contains('active'),
+                marketing: document.getElementById('marketingToggle').classList.contains('active'),
+                preferences: document.getElementById('preferencesToggle').classList.contains('active'),
+                timestamp: new Date().toISOString()
+            };
+            
+            localStorage.setItem('cookieConsent', JSON.stringify(preferences));
+            closeCookieModal();
+            hideCookieConsent();
+            
+            alert('✅ Suas preferências foram salvas com sucesso!');
+        }
+
+        function toggleCookieCategory(element) {
+            element.classList.toggle('active');
+        }
+
+        // Push Notifications
+        function showNotificationRequest() {
+            if (notificationPermission !== 'granted' && notificationPermission !== 'denied') {
+                setTimeout(() => {
+                    document.getElementById('notificationRequest').classList.add('show');
+                }, 500);
+            }
+        }
+
+        function requestNotificationPermission() {
+            if ('Notification' in window) {
+                Notification.requestPermission().then(permission => {
+                    localStorage.setItem('notificationPermission', permission);
+                    
+                    if (permission === 'granted') {
+                        hideNotificationRequest();
+                        showWelcomeNotification();
+                        // Programar notificações futuras
+                        schedulePromotionalNotifications();
+                    } else {
+                        hideNotificationRequest();
+                        alert('📱 Você pode ativar as notificações a qualquer momento nas configurações do seu navegador.');
+                    }
+                });
+            } else {
+                alert('❌ Seu navegador não suporta notificações push.');
+                hideNotificationRequest();
+            }
+        }
+
+        function denyNotifications() {
+            localStorage.setItem('notificationPermission', 'denied');
+            hideNotificationRequest();
+        }
+
+        function hideNotificationRequest() {
+            document.getElementById('notificationRequest').classList.remove('show');
+        }
+
+        function showWelcomeNotification() {
+            if (Notification.permission === 'granted') {
+                new Notification('🎉 AutoLimpeza Pro', {
+                    body: 'Obrigado! Agora você receberá nossas promoções exclusivas.',
+                    icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%23ff9800"/><text x="50" y="60" font-size="40" text-anchor="middle" fill="white">🚗</text></svg>',
+                    badge: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%23ff9800"/></svg>',
+                    tag: 'welcome'
+                });
+            }
+        }
+
+        function schedulePromotionalNotifications() {
+            // Simular notificações de promoção
+            const promotions = [
+                {
+                    delay: 30000, // 30 segundos para demonstração
+                    title: '🔥 Promoção Flash!',
+                    body: '30% OFF em estética automotiva! Válido até amanhã.',
+                    tag: 'promo1'
+                },
+                {
+                    delay: 60000, // 1 minuto para demonstração
+                    title: '🏠 Oferta Especial',
+                    body: 'Limpeza de 3 sofás com 25% de desconto!',
+                    tag: 'promo2'
+                },
+                {
+                    delay: 120000, // 2 minutos para demonstração
+                    title: '⭐ Cliente VIP',
+                    body: 'Você ganhou um desconto especial de 15%!',
+                    tag: 'vip'
+                }
+            ];
+
+            promotions.forEach(promo => {
+                setTimeout(() => {
+                    if (Notification.permission === 'granted') {
+                        new Notification(promo.title, {
+                            body: promo.body,
+                            icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%23ff9800"/><text x="50" y="60" font-size="30" text-anchor="middle" fill="white">💥</text></svg>',
+                            tag: promo.tag,
+                            requireInteraction: true,
+                            actions: [
+                                {
+                                    action: 'view',
+                                    title: 'Ver Oferta'
+                                },
+                                {
+                                    action: 'close',
+                                    title: 'Fechar'
+                                }
+                            ]
+                        });
+                    }
+                }, promo.delay);
+            });
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mostrar consentimento de cookies se necessário
+            showCookieConsent();
+            
+            // Se já tem permissão de notificação, programar notificações
+            if (localStorage.getItem('notificationPermission') === 'granted') {
+                schedulePromotionalNotifications();
+            }
+        });
+
+        // Service Worker para notificações mais avançadas (simulado)
+        if ('serviceWorker' in navigator) {
+            // Registrar service worker seria feito aqui em produção
+            console.log('Service Worker support detected');
+        }
+        
+        // Tratar cliques em notificações
+        if ('Notification' in window) {
+            // Em produção, isso seria no service worker
+            window.addEventListener('notificationclick', function(event) {
+                event.notification.close();
+                
+                if (event.action === 'view') {
+                    // Abrir WhatsApp ou seção de promoções
+                    openWhatsApp('Olá! Vi a promoção na notificação e gostaria de saber mais detalhes.');
+                }
+            });
+        }
+    </script>
+
+    <!-- Cookie Consent Banner -->
+    <div id="cookieConsent" class="cookie-consent">
+        <div class="cookie-consent-content">
+            <div class="cookie-text">
+                <strong><i class="fas fa-cookie-bite me-2"></i>🍪 Nós utilizamos cookies</strong><br>
+                Usamos cookies para melhorar sua experiência, personalizar conteúdo e analisar nosso tráfego. 
+                Ao continuar navegando, você concorda com nossa política de cookies.
+                <a href="#" onclick="showCookieSettings()" style="color: var(--accent-color); text-decoration: none;">
+                    <strong>Personalizar preferências</strong>
+                </a>
+            </div>
+            <div class="cookie-buttons">
+                <button class="cookie-btn settings" onclick="showCookieSettings()">
+                    <i class="fas fa-cog me-1"></i>Configurar
+                </button>
+                <button class="cookie-btn accept" onclick="acceptAllCookies()">
+                    <i class="fas fa-check me-1"></i>Aceitar Todos
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Settings Modal -->
+    <div id="cookieModal" class="cookie-modal">
+        <div class="cookie-modal-content">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4><i class="fas fa-shield-alt me-2"></i>Configurações de Cookies</h4>
+                <button onclick="closeCookieModal()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+            </div>
+            
+            <p class="mb-4">Gerencie suas preferências de cookies. Você pode ativar ou desativar diferentes tipos de cookies abaixo.</p>
+            
+            <div class="cookie-category">
+                <h6>
+                    <span><i class="fas fa-cogs me-2"></i>Cookies Necessários</span>
+                    <div class="cookie-toggle active">
+                        <span style="font-size: 0.7rem; position: absolute; top: -20px; left: 0; color: #666;">Sempre ativo</span>
+                    </div>
+                </h6>
+                <p style="margin: 0; color: #666; font-size: 0.9rem;">
+                    Essenciais para o funcionamento do site. Incluem segurança, navegação e funcionalidades básicas.
+                </p>
+            </div>
+            
+            <div class="cookie-category">
+                <h6>
+                    <span><i class="fas fa-chart-bar me-2"></i>Cookies Analíticos</span>
+                    <div id="analyticsToggle" class="cookie-toggle active" onclick="toggleCookieCategory(this)"></div>
+                </h6>
+                <p style="margin: 0; color: #666; font-size: 0.9rem;">
+                    Nos ajudam a entender como você usa o site para melhorarmos a experiência do usuário.
+                </p>
+            </div>
+            
+            <div class="cookie-category">
+                <h6>
+                    <span><i class="fas fa-bullhorn me-2"></i>Cookies de Marketing</span>
+                    <div id="marketingToggle" class="cookie-toggle active" onclick="toggleCookieCategory(this)"></div>
+                </h6>
+                <p style="margin: 0; color: #666; font-size: 0.9rem;">
+                    Permitem personalizar anúncios e ofertas com base nos seus interesses.
+                </p>
+            </div>
+            
+            <div class="cookie-category">
+                <h6>
+                    <span><i class="fas fa-user-cog me-2"></i>Cookies de Preferências</span>
+                    <div id="preferencesToggle" class="cookie-toggle active" onclick="toggleCookieCategory(this)"></div>
+                </h6>
+                <p style="margin: 0; color: #666; font-size: 0.9rem;">
+                    Lembram suas configurações e preferências para uma experiência personalizada.
+                </p>
+            </div>
+            
+            <div class="d-flex gap-3 mt-4">
+                <button class="btn btn-outline-secondary flex-fill" onclick="closeCookieModal()">
+                    Cancelar
+                </button>
+                <button class="btn btn-custom flex-fill" onclick="saveCookiePreferences()">
+                    <i class="fas fa-save me-2"></i>Salvar Preferências
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Push Notification Request -->
+    <div id="notificationRequest" class="notification-permission">
+        <div class="notification-header">
+            <div class="notification-icon">
+                <i class="fas fa-bell"></i>
+            </div>
+            <div class="notification-content">
+                <h6>🔔 Receber Notificações</h6>
+                <p>Quer receber nossas promoções exclusivas?</p>
+            </div>
+        </div>
+        
+        <p style="font-size: 0.85rem; margin-bottom: 15px; opacity: 0.9;">
+            Receba alertas sobre:
+            • Promoções e descontos especiais
+            • Novos serviços disponíveis  
+            • Lembretes de agendamento
+        </p>
+        
+        <div class="notification-actions">
+            <button class="notif-btn deny" onclick="denyNotifications()">
+                <i class="fas fa-times me-1"></i>Não
+            </button>
+            <button class="notif-btn allow" onclick="requestNotificationPermission()">
+                <i class="fas fa-check me-1"></i>Permitir
+            </button>
+        </div>
+    </div>
+
+</body>
+</html>
